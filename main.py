@@ -13,6 +13,7 @@ LINE = "I promised no new commits to main after 4 on Friday. I removed 312."
 DEFAULT_TARGET = "/output/entry.txt"
 TESTING_OVERRIDE = "ENTRY_OUTPUT"
 CHARACTER_GATE = 200  # kit gate: entry.txt is 1 to 200 characters
+REQUIRED_FRAGMENT = "removed 312"
 
 
 def pick_destination() -> Path:
@@ -33,6 +34,8 @@ def check_gate(line: str) -> None:
         raise SystemExit("entry must be a single line")
     if not 1 <= len(line) <= CHARACTER_GATE:
         raise SystemExit("entry is outside the character gate")
+    if REQUIRED_FRAGMENT not in line:
+        raise SystemExit("entry lost its punchline")
 
 
 def publish_line() -> Path:
